@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You 💖</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Romantic + playful fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       GLOBAL UI CONTROLS (music & sound toggles)
+       ============================================================ -->
+  <div id="global-controls">
+    <button id="music-toggle" title="Toggle Music">🔇</button>
+    <button id="sound-toggle" title="Toggle Sound Effects">🔔</button>
+  </div>
+
+  <!-- ============================================================
+       START OVERLAY – captures first interaction for audio unlock
+       ============================================================ -->
+  <div id="start-overlay">
+    <div class="start-content">
+      <p class="start-hint">Tap anywhere to begin…</p>
+      <div class="start-heart">💖</div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCENE 1 — SCANNING INTRO + LOADING + MATCH REVEAL
+       ============================================================ -->
+  <section id="scene-scanning" class="scene">
+    <div class="scene-inner">
+      <div id="scan-lines" class="scan-lines"></div>
+
+      <!-- Loading bar (appears after scan lines) -->
+      <div id="scan-loader" class="scan-loader hidden">
+        <p id="loader-status" class="loader-status">Loading Joel's feelings…</p>
+        <div class="progress-bar-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="loader-percent" class="loader-percent">0%</p>
+        <p id="loader-sub" class="loader-sub"></p>
+      </div>
+
+      <!-- Match reveal (appears at 100%) -->
+      <div id="match-reveal" class="match-reveal hidden">
+        <div class="photo-frame">
+          <img src="assets/match-photo.jpeg" alt="My match" />
+        </div>
+        <p class="match-text">Match found 💖</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 2 — SPOILER MESSAGE
+       ============================================================ -->
+  <section id="scene-spoiler" class="scene hidden">
+    <div class="scene-inner center-text">
+      <h1 class="spoiler-text">Spoiler: it's always been you ❤️</h1>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 3 — MINI GAME (Heart Catcher)
+       ============================================================ -->
+  <section id="scene-game" class="scene hidden">
+    <div class="scene-inner">
+      <h2 class="game-title">Catch My Hearts 💕</h2>
+      <p id="game-message" class="game-message">Catch my heart ❤️</p>
+      <div id="game-score" class="game-score">Score: <span id="score-val">0</span> / 10</div>
+      <div id="game-area" class="game-area">
+        <div id="catcher" class="catcher">🧺</div>
+      </div>
+      <div id="game-complete" class="game-complete hidden">
+        <h2>You caught my heart 💖</h2>
+        <button id="game-continue" class="btn-romantic">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 4 — MEMORY TIMELINE (Pinterest polaroid board)
+       ============================================================ -->
+  <section id="scene-memories" class="scene hidden">
+    <div class="scene-inner-wide">
+      <h2 class="memories-title">Our Story 💫</h2>
+      <div id="memory-timeline" class="memory-timeline"></div>
+      <div id="memories-continue-wrap" class="continue-wrap hidden">
+        <button id="memories-continue" class="btn-romantic">Continue →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 5 — FLOATING LOVE WORDS
+       ============================================================ -->
+  <section id="scene-floating" class="scene hidden">
+    <!-- Left floral decoration -->
+    <div class="floral-side floral-left" id="floral-left"></div>
+    <!-- Right floral decoration -->
+    <div class="floral-side floral-right" id="floral-right"></div>
+    <div class="scene-inner floating-container" id="floating-container"></div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 6 — FINAL PROPOSAL
+       ============================================================ -->
+  <section id="scene-proposal" class="scene hidden">
+    <div class="scene-inner center-text">
+      <div id="proposal-lines" class="proposal-lines"></div>
+      <div id="proposal-question" class="proposal-question hidden">
+        <h1>Will you be my Valentine? 💖</h1>
+        <div class="proposal-buttons">
+          <button class="btn-yes" data-answer="yes">YES ❤️</button>
+          <button class="btn-yes" data-answer="yes">YES OF COURSE 😌</button>
+        </div>
+      </div>
+      <!-- Final message + video grid behind it -->
+      <div id="proposal-final" class="proposal-final hidden">
+        <div id="final-video-grid" class="final-video-grid"></div>
+        <div class="final-overlay">
+          <h1 class="final-msg">you just made me the happiest 💖</h1>
+          <button id="final-continue" class="btn-romantic" style="margin-top:28px;">What's next? →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SCENE 7 — QR CODE + PLAYLIST + RESTART
+       ============================================================ -->
+  <section id="scene-qr" class="scene hidden">
+    <div class="scene-inner center-text">
+      <h1 class="qr-title">One more thing…</h1>
+      <p class="qr-message">While you listen to these songs…<br>let me go grab my red outfit for Valentine's</p>
+      <button id="restart-btn" class="btn-romantic" style="margin-top:40px;">Start Over 💖</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CELEBRATION CANVAS (confetti / hearts / sparkles)
+       ============================================================ -->
+  <canvas id="celebration-canvas"></canvas>
+
+  <!-- Background music — place your MP3 file as music.mp3 in the project folder -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
